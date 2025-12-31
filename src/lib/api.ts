@@ -1,37 +1,29 @@
-// src/lib/api.ts
-const API_URL = process.env.NEXT_PUBLIC_API_URL!;
-
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://127.0.0.1:8000/query";
 
 export async function queryMimir({
   messages,
-  persona,
-  mode,
+  persona = "default",
+  mode = "factual",
 }: {
   messages: { role: "user" | "mimir"; content: string }[];
-  persona: string;
-  mode: string;
+  persona?: string;
+  mode?: string;
 }) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      messages,
+      persona,
+      mode,
+    }),
+  });
 
-  try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        messages,
-        persona,
-        mode,
-      }),
-      signal: controller.signal,
-    });
-
-    if (!res.ok) {
-      throw new Error("API error");
-    }
-
-    return await res.json();
-  } finally {
-    clearTimeout(timeout);
+  if (!res.ok) {
+    throw new Error("Backend error");
   }
+
+  return res.json();
 }
