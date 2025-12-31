@@ -17,6 +17,11 @@ export default function ChatPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // 🔍 DEBUG: check env injection on client
+  useEffect(() => {
+    console.log("API URL =", process.env.NEXT_PUBLIC_API_URL);
+  }, []);
+
   /* Load history */
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -31,34 +36,33 @@ export default function ChatPage() {
   }, [messages]);
 
   async function send() {
-  if (!input.trim()) return;
+    if (!input.trim()) return;
 
-  const newUserMsg = { role: "user", content: input };
-  const nextMessages = [...messages, newUserMsg];
+    const newUserMsg = { role: "user", content: input };
+    const nextMessages = [...messages, newUserMsg];
 
-  setMessages(nextMessages);
-  setInput("");
-  setLoading(true);
+    setMessages(nextMessages);
+    setInput("");
+    setLoading(true);
 
-  try {
-    const res = await queryMimir({
-      messages: nextMessages,
-    });
+    try {
+      const res = await queryMimir({
+        messages: nextMessages,
+      });
 
-    setMessages([
-      ...nextMessages,
-      { role: "mimir", content: res.answer },
-    ]);
-  } catch {
-    setMessages([
-      ...nextMessages,
-      { role: "mimir", content: "The realms are silent…" },
-    ]);
-  } finally {
-    setLoading(false);
+      setMessages([
+        ...nextMessages,
+        { role: "mimir", content: res.answer },
+      ]);
+    } catch {
+      setMessages([
+        ...nextMessages,
+        { role: "mimir", content: "The realms are silent…" },
+      ]);
+    } finally {
+      setLoading(false);
+    }
   }
-}
-
 
   return (
     <div className="container">
