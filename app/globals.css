@@ -1,26 +1,557 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html,
+body {
+  height: 100%;
+  font-family: Inter, system-ui, sans-serif;
+  color: #e7ddd6;
+  background: #050303;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================
+   BACKGROUND
+========================= */
+body {
+  background-image: repeating-linear-gradient(
+    135deg,
+    #050303,
+    #050303 8px,
+    #080505 8px,
+    #080505 16px
+  );
+}
+
+/* ===============================
+   MIMIR HEADER (CENTERED, AUTHORITATIVE)
+================================ */
+.mimir-header {
+  text-align: center;
+  margin: 0 auto 48px;
+  padding-top: 12vh;
+}
+
+.mimir-title {
+  font-family: "Cinzel", serif;
+  font-size: 72px;
+  letter-spacing: 0.35em;
+  color: #d8894e;
+  text-transform: uppercase;
+
+  text-shadow:
+    0 0 14px rgba(216, 137, 78, 0.45),
+    0 0 48px rgba(0, 0, 0, 0.95);
+}
+
+.mimir-caption {
+  margin-top: 16px;
+  font-size: 14px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #b79a82;
+  opacity: 0.9;
+}
+
+.mimir-header::after {
+  content: "";
+  display: block;
+  width: 140px;
+  height: 1px;
+  margin: 28px auto 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(201, 123, 67, 0.7),
+    transparent
+  );
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* =========================
+   CHAT PANEL
+========================= */
+.panel {
+  background: radial-gradient(
+    120% 120% at 50% 0%,
+    #1a0f0b 0%,
+    #050303 65%
+  );
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow:
+    0 0 0 1px rgba(201, 123, 67, 0.2),
+    0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+/* =========================
+   MODE TOGGLE
+========================= */
+.mode-toggle {
+  background: #c97b43;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  cursor: pointer;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.chat-message {
+  display: flex;
+}
+
+.chat-message.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  line-height: 1.55;
+}
+
+.chat-message.user .bubble {
+  background: linear-gradient(135deg, #7a3e1d, #4a1f0e);
+  color: #050303;
+}
+
+.chat-message.mimir .bubble {
+  background: rgba(25, 15, 10, 0.95);
+  color: #e7dfd8;
+}
+
+/* =========================
+   INPUT
+========================= */
+.input-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+input {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 123, 67, 0.4);
+  background: transparent;
+  color: #e7ddd6;
+}
+
+button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #c97b43;
+  color: #050303;
+  border: none;
+  cursor: pointer;
+}
+
+/* =========================
+   MINIMAL MODE
+========================= */
+.container.minimal .mimir-header {
+  display: none;
+}
+
+.container.minimal .panel {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+/* ===============================
+   MODE TOGGLE (SIGIL STYLE)
+================================ */
+
+.mode-toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.mode-toggle {
+  background: transparent;
+  border: 1px solid rgba(201, 123, 67, 0.45);
+  border-radius: 14px;
+  padding: 14px 26px;
+  cursor: pointer;
+  color: #c97b43;
+  text-align: center;
+  transition: all 0.35s ease;
+  box-shadow:
+    inset 0 0 0 rgba(0,0,0,0),
+    0 0 0 rgba(0,0,0,0);
+}
+
+/* Text */
+.mode-primary {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+  letter-spacing: 0.32em;
+}
+
+.mode-secondary {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  opacity: 0.75;
+}
+
+/* ===============================
+   MIMIR MODE (GODLY)
+================================ */
+.mode-toggle.mimir {
+  background: radial-gradient(
+    140% 140% at 50% 0%,
+    rgba(201, 123, 67, 0.18),
+    rgba(0, 0, 0, 0.9)
+  );
+  box-shadow:
+    0 0 22px rgba(201, 123, 67, 0.35),
+    inset 0 0 18px rgba(201, 123, 67, 0.15);
+}
+
+.mode-toggle.mimir:hover {
+  box-shadow:
+    0 0 34px rgba(201, 123, 67, 0.6),
+    inset 0 0 22px rgba(201, 123, 67, 0.25);
+}
+
+/* ===============================
+   MINIMAL MODE (ASCETIC)
+================================ */
+.mode-toggle.minimal {
+  border-color: rgba(201, 123, 67, 0.25);
+  color: #b79a82;
+  box-shadow: none;
+}
+
+.mode-toggle.minimal .mode-secondary {
+  opacity: 0.45;
+}
+
+.mode-toggle.minimal:hover {
+  border-color: rgba(201, 123, 67, 0.45);
+}
+/* ===============================
+   MODE SWITCH (AUTHORITATIVE)
+================================ */
+
+.mode-switch {
+  display: flex;
+  gap: 6px;
+  align-self: flex-end;
+  margin-bottom: 14px;
+  background: rgba(10, 5, 3, 0.6);
+  padding: 6px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(201, 123, 67, 0.25);
+}
+
+.mode-switch button {
+  background: transparent;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: #8b7a6b;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mode-switch button:hover {
+  color: #d8a26a;
+}
+
+.mode-switch button.active {
+  background: linear-gradient(135deg, #d8894e, #b36a34);
+  color: #050303;
+  box-shadow:
+    0 0 12px rgba(216, 137, 78, 0.45),
+    inset 0 0 0 1px rgba(255,255,255,0.2);
+}
+/* ===============================
+   HEADER FADE ON FIRST MESSAGE
+================================ */
+.mimir-header {
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.mimir-header.fade-away {
+  opacity: 0.12;
+  transform: translateY(-12px);
+  pointer-events: none;
+}
+
+/* ===============================
+   RUNE AWAKEN GLOW (ONCE)
+================================ */
+.panel {
+  transition: box-shadow 1.2s ease;
+}
+
+.panel.rune-awaken {
+  box-shadow:
+    0 0 0 1px rgba(201, 123, 67, 0.35),
+    0 0 40px rgba(201, 123, 67, 0.25),
+    0 0 120px rgba(201, 123, 67, 0.12);
+}
+
+/* ===============================
+   INPUT FOCUS AURA
+================================ */
+.mimir-input {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.mimir-input:focus {
+  border-color: #d8894e;
+  box-shadow:
+    0 0 0 1px rgba(216, 137, 78, 0.5),
+    0 0 18px rgba(216, 137, 78, 0.45),
+    inset 0 0 12px rgba(216, 137, 78, 0.15);
+}
+
+/* ===============================
+   RUNE BREATHING (TYPING SYNC)
+================================ */
+.panel.thinking {
+  animation: runeBreathe 1.6s ease-in-out infinite;
+}
+
+@keyframes runeBreathe {
+  0% {
+    box-shadow:
+      0 0 0 1px rgba(201, 123, 67, 0.25),
+      0 0 28px rgba(201, 123, 67, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(216, 137, 78, 0.5),
+      0 0 60px rgba(216, 137, 78, 0.35),
+      0 0 140px rgba(216, 137, 78, 0.18);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(201, 123, 67, 0.25),
+      0 0 28px rgba(201, 123, 67, 0.18);
+  }
+}
+/* ===============================
+   AMBIENT WORLD BREATHING
+================================ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(216, 137, 78, 0.04),
+    transparent 70%
+  );
+  animation: worldBreath 14s ease-in-out infinite;
+}
+
+@keyframes worldBreath {
+  0% { opacity: 0.25; }
+  50% { opacity: 0.45; }
+  100% { opacity: 0.25; }
+}
+
+/* ===============================
+   RUNE CADENCE PULSE
+================================ */
+.panel.rune-pulse {
+  animation: runePulseCadence 0.6s ease-out;
+}
+
+@keyframes runePulseCadence {
+  0% {
+    box-shadow:
+      0 0 0 1px rgba(201, 123, 67, 0.3),
+      0 0 30px rgba(201, 123, 67, 0.25);
+  }
+  60% {
+    box-shadow:
+      0 0 0 1px rgba(216, 137, 78, 0.6),
+      0 0 80px rgba(216, 137, 78, 0.45),
+      0 0 160px rgba(216, 137, 78, 0.25);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(201, 123, 67, 0.3),
+      0 0 30px rgba(201, 123, 67, 0.25);
+  }
+}
+/* ===============================
+   LANDING PAGE (FIXED)
+================================ */
+
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.landing-title {
+  font-family: "Cinzel", serif;
+  font-size: 72px;
+  letter-spacing: 0.32em;
+  color: #d8894e;
+  text-transform: uppercase;
+
+  text-shadow:
+    0 0 14px rgba(216, 137, 78, 0.45),
+    0 0 40px rgba(0, 0, 0, 0.95);
+}
+
+.landing-subtitle {
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b79a82;
+  max-width: 520px;
+  opacity: 0.9;
+}
+
+.enter-button::before {
+  content: "ᚱ";
+  position: absolute;
+  opacity: 0;
+  font-size: 42px;
+  color: rgba(216, 137, 78, 0.6);
+  filter: blur(1px);
+  transition: opacity 0.3s ease;
+}
+
+.enter-button:hover::before {
+  opacity: 1;
+}
+
+.enter-button {
+  position: relative;
+  overflow: hidden;
+}
+
+
+.enter-button {
+  margin-top: 40px;
+
+  padding: 14px 42px;
+  min-width: 260px;
+
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d8894e, #b96f3a);
+
+  color: #050303;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  border: none;
+  cursor: pointer;
+
+  white-space: nowrap;          /* ✅ prevents text breaking */
+  display: inline-flex;         /* ✅ centers text */
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.enter-button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 26px rgba(216, 137, 78, 0.55);
+}
+
+
+@keyframes gatewayBreath {
+  0% {
+    box-shadow: 0 0 18px rgba(216, 137, 78, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(216, 137, 78, 0.65);
+  }
+  100% {
+    box-shadow: 0 0 18px rgba(216, 137, 78, 0.35);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.enter-button {
+  animation: gatewayBreath 3.6s ease-in-out infinite;
+}
+
+.gateway {
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+.gateway.realm-exit {
+  opacity: 0;
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+@keyframes realmFade {
+  from {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  to {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+.realm-exit {
+  animation: realmFade 0.6s ease forwards;
+}
+
+.mimir-header {
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.mimir-header.fade {
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
 }
