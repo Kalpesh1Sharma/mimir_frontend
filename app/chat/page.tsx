@@ -31,35 +31,34 @@ export default function ChatPage() {
   }, [messages]);
 
   async function send() {
-    if (!input.trim()) return;
+  if (!input.trim()) return;
 
-    const userMsg: Message = { role: "user", content: input };
+  const newUserMsg = { role: "user", content: input };
+  const nextMessages = [...messages, newUserMsg];
 
-    const updatedMessages = [...messages, userMsg];
-    setMessages(updatedMessages);
-    setInput("");
-    setLoading(true);
+  setMessages(nextMessages);
+  setInput("");
+  setLoading(true);
 
-    try {
-      const res = await queryMimir({
-        messages: updatedMessages,
-        persona: "default",
-        mode: "factual",
-      });
+  try {
+    const res = await queryMimir({
+      messages: nextMessages,
+    });
 
-      setMessages((m) => [
-        ...m,
-        { role: "mimir", content: res.answer },
-      ]);
-    } catch {
-      setMessages((m) => [
-        ...m,
-        { role: "mimir", content: "The realms are silent…" },
-      ]);
-    } finally {
-      setLoading(false);
-    }
+    setMessages([
+      ...nextMessages,
+      { role: "mimir", content: res.answer },
+    ]);
+  } catch {
+    setMessages([
+      ...nextMessages,
+      { role: "mimir", content: "The realms are silent…" },
+    ]);
+  } finally {
+    setLoading(false);
   }
+}
+
 
   return (
     <div className="container">
